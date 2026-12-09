@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1421;
+  --panel: #17263a;
+  --panel-light: #20344b;
+  --line: #39516a;
+  --text: #f3f7fb;
+  --muted: #a9bdcf;
+  --green: #a8ed8c;
+  --cyan: #8cecff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px 12px 30px;
+  color: var(--text);
+  background: radial-gradient(ellipse at top, #1d3448 0%, #0c1421 58%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button { font: inherit; }
+.game-shell {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #344d63;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #142236, #0d1929 75%);
+  box-shadow: 0 24px 70px #0007;
+}
+.topbar, .top-actions, .mission-row, .controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.topbar { flex-wrap: wrap; margin-bottom: 14px; }
+h1 { margin: 2px 0 0; color: var(--green); font-size: clamp(24px, 5vw, 35px); letter-spacing: 2px; text-shadow: 0 0 20px #6ce68c55; }
+.eyebrow { margin: 0; color: #a6bdd0; font-size: 10px; font-weight: 800; letter-spacing: 2.3px; }
+button {
+  border: 1px solid #4b657e;
+  border-radius: 10px;
+  padding: 10px 13px;
+  color: var(--text);
+  background: #243a52;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+button:hover { background: #31516b; border-color: #79b4cd; }
+button:active { transform: scale(.96); }
+button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.quiet-button { padding: 9px 11px; }
+.hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { min-width: 0; padding: 9px 5px; border: 1px solid #30475e; border-radius: 11px; background: #192b40; text-align: center; }
+.stat span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+.stat strong { font-size: clamp(12px, 2.6vw, 18px); white-space: nowrap; }
+.mission-row { margin: 8px 1px 6px; color: #cfdae6; font-size: 11px; }
+#challengeText { flex: 1; }
+#distanceText { color: var(--green); font-weight: 800; }
+.race-text { margin: 0 1px 12px; color: #c8d6e4; text-align: center; font-size: 11px; font-weight: 700; }
+.progress-track { height: 7px; overflow: hidden; margin-bottom: 12px; border-radius: 20px; background: #263d52; }
+#distanceBar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #77db85, #9cf0c5); transition: width .15s; }
+.canvas-wrap { position: relative; overflow: hidden; border: 1px solid #627d8d; border-radius: 13px; background: #94cfe6; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 900 / 500; touch-action: none; }
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; background: #0c1826df; }
+.overlay[hidden] { display: none; }
+.dialog { width: min(100%, 510px); max-height: 100%; overflow-y: auto; padding: 20px; border: 1px solid #587184; border-radius: 16px; background: #172a3e; text-align: center; box-shadow: 0 15px 50px #0006; }
+.dialog h2 { margin: 3px 0 8px; color: var(--green); font-size: clamp(24px, 5vw, 34px); letter-spacing: 1px; }
+.dialog p:not(.eyebrow) { color: #c4d2df; font-size: 13px; line-height: 1.55; }
+.hero-emoji { margin-bottom: 8px; font-size: 37px; }
+.feature-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 13px 0 17px; }
+.feature-list span { padding: 6px 9px; border: 1px solid #3c5868; border-radius: 20px; background: #20394c; color: #d6e8ed; font-size: 11px; }
+.primary-button { padding: 12px 19px; border-color: #a8ed8c; color: #10251a; background: #a8ed8c; font-size: 14px; }
+.primary-button:hover { background: #c4ffab; }
+.controls-row { justify-content: center; gap: 24px; padding: 13px 0 4px; }
+.dpad { display: grid; grid-template-columns: repeat(3, 43px); grid-template-rows: repeat(2, 39px); gap: 4px; }
+.dpad button { padding: 2px; font-size: 18px; }
+.jump-button { min-width: 112px; min-height: 57px; border-color: #a8ed8c; background: #315b39; color: #eaffdf; }
+.status-message { min-height: 20px; margin: 8px 0 3px; color: var(--green); text-align: center; font-size: 12px; }
+.help-text, footer { color: var(--muted); text-align: center; font-size: 10px; line-height: 1.6; }
+footer { margin-top: 13px; opacity: .8; }
+@media (max-width: 560px) {
+  body { padding: 8px 5px 20px; }
+  .game-shell { padding: 10px; border-radius: 14px; }
+  .top-actions { width: 100%; }
+  .top-actions button { flex: 1; padding: 9px 5px; font-size: 10px; }
+  .hud { gap: 5px; }
+  .stat { padding: 8px 2px; }
+  .stat span { font-size: 8px; }
+  .mission-row { gap: 5px; font-size: 9px; }
+  .race-text { font-size: 10px; }
+  .controls-row { gap: 17px; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142235">
+  <title>Wild World — Open World Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OPEN WORLD • PLATFORM ADVENTURE</p>
+        <h1>🌍 WILD WORLD</h1>
+      </div>
+      <div class="top-actions">
+        <button id="mapButton" class="quiet-button" type="button">🗺️ Kaart</button>
+        <button id="pauseButton" class="quiet-button" type="button">Ⅱ Pauze</button>
+        <button id="restartButton" class="quiet-button" type="button">↻ Opnieuw</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Spelstatus">
+      <div class="stat"><span>LEVEL</span><strong id="levelLabel">1 / 8</strong></div>
+      <div class="stat"><span>LEVENS</span><strong id="livesLabel">❤️❤️❤️</strong></div>
+      <div class="stat"><span>KRISTALLEN</span><strong id="gemsLabel">0 / 20</strong></div>
+      <div class="stat"><span>SCHATKISTEN</span><strong id="chestsLabel">0 / 4</strong></div>
+    </section>
+
+    <section class="mission-row">
+      <span id="challengeText">LEVELUITDAGING: verzamel 3 kristallen.</span>
+      <span id="distanceText">0%</span>
+    </section>
+    <div class="progress-track" aria-hidden="true"><div id="distanceBar"></div></div>
+    <p id="raceText" class="race-text" aria-live="polite">🏁 Tegenstanders laden...</p>
+
+    <section class="canvas-wrap">
+      <canvas id="gameCanvas" width="900" height="500" aria-label="Wild World spelwereld"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="dialog" id="dialog">
+          <div class="hero-emoji">🌳 🏜️ ❄️ 🌋</div>
+          <p class="eyebrow">JOUW AVONTUUR BEGINT HIER</p>
+          <h2>WILD WORLD</h2>
+          <p>Race door 8 levels, voltooi unieke uitdagingen, versla monsters en haal drie rivalen in!</p>
+          <div class="feature-list">
+            <span>🗺️ 8 levels</span><span>🏁 3 rivalen</span><span>🎯 leveluitdagingen</span><span>💎 geheime schatten</span>
+          </div>
+          <button id="startButton" class="primary-button" type="button">▶ Start avontuur</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-row">
+      <div class="dpad" aria-label="Bewegingsknoppen">
+        <span></span><button data-control="up" aria-label="Springen">▲</button><span></span>
+        <button data-control="left" aria-label="Loop naar links">◀</button>
+        <button data-control="down" aria-label="Omlaag">▼</button>
+        <button data-control="right" aria-label="Loop naar rechts">▶</button>
+      </div>
+      <button class="jump-button" data-control="jump" type="button">⬆ SPRINGEN</button>
+    </section>
+    <p id="statusMessage" class="status-message" aria-live="polite">Gebruik A/D of de pijltjestoetsen om te lopen. Druk op spatie om te springen.</p>
+    <p class="help-text">Computer: A/D of ←/→ = lopen · W, ↑ of spatie = springen. Mobiel: gebruik de knoppen. Spring op monsters om ze te verslaan.</p>
+    <footer>Gemaakt met HTML, CSS en JavaScript — geen game-engine nodig.</footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
